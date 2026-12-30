@@ -413,7 +413,7 @@ int msAddImageSymbol(symbolSetObj *symbolset, const char *filename) {
   extension = strrchr(filename, '.');
   if (extension == NULL)
     extension = "";
-  if (strncasecmp(extension, ".svg", 4) == 0) {
+  if (strcasecmp(extension, ".svg") == 0) {
     symbol->type = MS_SYMBOL_SVG;
   } else {
     symbol->type = MS_SYMBOL_PIXMAP;
