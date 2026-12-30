@@ -311,8 +311,10 @@ int getDouble(double *d, int num_check_type, double value1, double value2) {
 */
 int getInteger(int *i, int num_check_type, int value1, int value2) {
   if (msyylex() == MS_NUMBER) {
-    if (msCheckNumber(msyynumber, num_check_type, value1, value2) ==
-        MS_SUCCESS) {
+    /* check the integer that is stored, not the number before truncation */
+    if (msyynumber >= INT_MIN && msyynumber <= INT_MAX &&
+        msCheckNumber((int)msyynumber, num_check_type, value1, value2) ==
+            MS_SUCCESS) {
       *i = (int)msyynumber;
       return (0);
     }
