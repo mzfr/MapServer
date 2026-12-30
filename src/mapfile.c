@@ -862,7 +862,8 @@ int loadJoin(joinObj *join) {
         return (-1);
       }
       if ((join->type == MS_MULTIPLE) &&
-          ((join->template == NULL) || (join->name == NULL))) {
+          ((join->template == NULL) || (join->name == NULL) ||
+           (join->template[0] == '\0') || (join->name[0] == '\0'))) {
         msSetError(
             MS_EOFERR,
             "One-to-many joins must define template and name properties.",
