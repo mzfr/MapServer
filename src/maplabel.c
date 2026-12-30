@@ -982,16 +982,16 @@ int msLoadFontSet(fontSetObj *fontset, mapObj *map) {
       ** the msBuildPath must be done everywhere the fonts are used and
       ** removed here.
       */
-      msInsertHashTable(&(fontset->fonts), alias,
-                        msBuildPath(szPath, fontset->map->mappath, file2));
+      if (msBuildPath(szPath, fontset->map->mappath, file2) == NULL) {
+        VSIFCloseL(stream);
+        free(path);
+        return (-1);
+      }
+      msInsertHashTable(&(fontset->fonts), alias, szPath);
     }
 
     i++;
   }
-
-  fontset->numfonts = i;
-  VSIFCloseL(stream); /* close the file */
-  free(path);
 
   if (i == 0 && !VSIFEofL(stream)) {
     /* nothing could be read, e.g. a directory */
@@ -1001,6 +1001,10 @@ int msLoadFontSet(fontSetObj *fontset, mapObj *map) {
     free(path);
     return (-1);
   }
+
+  fontset->numfonts = i;
+  VSIFCloseL(stream); /* close the file */
+  free(path);
 
   return (0);
 }
