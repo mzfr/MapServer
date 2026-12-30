@@ -195,18 +195,21 @@ int loadSymbol(symbolObj *s, char *symbolpath) {
         return (-1);
       }
       if (s->type == MS_SYMBOL_VECTOR) {
-        double minx = s->points[0].x;
-        double miny = s->points[0].y;
+        double minx = 0;
+        double miny = 0;
         /* should only negative points be shifted? (#4116)*/
         int shiftpositive =
             ((s->anchorpoint_x != 0.5) || (s->anchorpoint_y != 0.5));
         int i;
-        for (i = 1; i < s->numpoints; i++) {
+        int first = MS_TRUE;
+        for (i = 0; i < s->numpoints; i++) {
+          /* a pen up marker is not a point */
           if (s->points[i].x != -99 && s->points[i].y != -99) {
-            if (s->points[i].x < minx)
+            if (first || s->points[i].x < minx)
               minx = s->points[i].x;
-            if (s->points[i].y < miny)
+            if (first || s->points[i].y < miny)
               miny = s->points[i].y;
+            first = MS_FALSE;
           }
         }
         if (minx < 0 || miny < 0 ||
