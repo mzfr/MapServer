@@ -2842,9 +2842,7 @@ int loadStyle(styleObj *style) {
     case (ANTIALIAS):
       if ((symbol = getSymbol(2, MS_TRUE, MS_FALSE)) == -1)
         return (MS_FAILURE);
-      if (symbol == MS_FALSE) {
-        style->antialiased = MS_FALSE;
-      }
+      style->antialiased = (symbol == MS_FALSE) ? MS_FALSE : MS_TRUE;
       break;
     case (COLOR):
       if (loadColor(&(style->color),
