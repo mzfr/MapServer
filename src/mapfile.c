@@ -5202,7 +5202,7 @@ int loadReferenceMap(referenceMapObj *ref, mapObj *map) {
       msSetError(MS_EOFERR, NULL, "loadReferenceMap()");
       return (-1);
     case (END):
-      if (!ref->image) {
+      if (!ref->image || ref->image[0] == '\0') {
         msSetError(MS_MISCERR, "No image defined for the reference map.",
                    "loadReferenceMap()");
         return (-1);
