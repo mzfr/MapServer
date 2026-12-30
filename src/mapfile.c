@@ -1940,7 +1940,8 @@ static int loadLabel(labelObj *label) {
       if ((symbol = getSymbol(2, MS_NUMBER, MS_AUTO)) == -1)
         return (-1);
       if (symbol == MS_NUMBER) {
-        if (msCheckNumber(msyynumber, MS_NUM_CHECK_GT, 0, -1) == MS_FAILURE) {
+        if (msCheckNumber((int)msyynumber, MS_NUM_CHECK_GT, 0, -1) ==
+            MS_FAILURE) {
           msSetError(MS_MISCERR,
                      "Invalid MINFEATURESIZE, must be greater than 0 (line %d)",
                      "loadLabel()", msyylineno);
