@@ -39,6 +39,10 @@
 
 #include "mapserver.h"
 #include "mapfile.h"
+
+#define MS_FINITE_EXTENT(rect)                                                 \
+  (isfinite((rect).minx) && isfinite((rect).miny) && isfinite((rect).maxx) &&  \
+   isfinite((rect).maxy))
 #include "mapthread.h"
 #include "maptime.h"
 #include "mapogcsld.h"
@@ -627,7 +631,7 @@ static void writeDoubleRange(FILE *stream, int indent, const char *name,
 
 static void writeExtent(FILE *stream, int indent, const char *name,
                         rectObj extent) {
-  if (!MS_VALID_EXTENT(extent))
+  if (!MS_VALID_EXTENT(extent) || !MS_FINITE_EXTENT(extent))
     return;
   writeIndent(stream, ++indent);
   msIO_fprintf(stream, "%s %.15g %.15g %.15g %.15g\n", name, extent.minx,
@@ -4619,7 +4623,7 @@ int loadLayer(layerObj *layer, mapObj *map) {
         return (-1);
       if (getDouble(&(layer->extent.maxy), MS_NUM_CHECK_NONE, -1, -1) == -1)
         return (-1);
-      if (!MS_VALID_EXTENT(layer->extent)) {
+      if (!MS_VALID_EXTENT(layer->extent) || !MS_FINITE_EXTENT(layer->extent)) {
         msSetError(MS_MISCERR,
                    "Given layer extent is invalid. Check that it is in the "
                    "form: minx, miny, maxx, maxy",
@@ -5216,7 +5220,7 @@ int loadReferenceMap(referenceMapObj *ref, mapObj *map) {
         return (-1);
       if (getDouble(&(ref->extent.maxy), MS_NUM_CHECK_NONE, -1, -1) == -1)
         return (-1);
-      if (!MS_VALID_EXTENT(ref->extent)) {
+      if (!MS_VALID_EXTENT(ref->extent) || !MS_FINITE_EXTENT(ref->extent)) {
         msSetError(MS_MISCERR,
                    "Given reference extent is invalid. Check that it "
                    "is in the form: minx, miny, maxx, maxy",
@@ -6784,7 +6788,7 @@ static int loadMapInternal(mapObj *map) {
         return MS_FAILURE;
       if (getDouble(&(map->extent.maxy), MS_NUM_CHECK_NONE, -1, -1) == -1)
         return MS_FAILURE;
-      if (!MS_VALID_EXTENT(map->extent)) {
+      if (!MS_VALID_EXTENT(map->extent) || !MS_FINITE_EXTENT(map->extent)) {
         msSetError(MS_MISCERR,
                    "Given map extent is invalid. Check that it "
                    "is in the form: minx, miny, maxx, maxy",
