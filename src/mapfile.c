@@ -2963,8 +2963,9 @@ int loadStyle(styleObj *style) {
       if ((symbol = getSymbol(2, MS_NUMBER, MS_BINDING)) == -1)
         return (MS_FAILURE);
       if (symbol == MS_NUMBER)
-        style->opacity = MS_MAX(MS_MIN((int)msyynumber, 100),
-                                0); /* force opacity to between 0 and 100 */
+        style->opacity =
+            (int)MS_MAX(MS_MIN(msyynumber, 100),
+                        0); /* force opacity to between 0 and 100 */
       else {
         if (style->bindings[MS_STYLE_BINDING_OPACITY].item != NULL)
           msFree(style->bindings[MS_STYLE_BINDING_OPACITY].item);
