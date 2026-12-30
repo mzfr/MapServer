@@ -817,6 +817,12 @@ imageObj *agg2CreateImage(int width, int height, outputFormatObj *format,
                "agg2CreateImage()");
     return image;
   }
+  if (width > INT_MAX / 4) {
+    /* the row stride is an int */
+    msSetError(MS_MISCERR, "Image width %d is too large.", "agg2CreateImage()",
+               width);
+    return image;
+  }
   if (width > 0 && height > 0) {
     image = (imageObj *)calloc(1, sizeof(imageObj));
     MS_CHECK_ALLOC(image, sizeof(imageObj), NULL);
