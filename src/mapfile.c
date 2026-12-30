@@ -2146,6 +2146,13 @@ static int loadLabel(labelObj *label) {
       break;
     case (WRAP):
       if (getCharacter(&(label->wrap)) == -1)
+      /* other keywords share the token value of TRUETYPE */
+      if (strcasecmp(msyystring_buffer, "truetype") != 0 &&
+          strcasecmp(msyystring_buffer, "bitmap") != 0) {
+        msSetError(MS_SYMERR, "Parsing error near (%s):(line %d)",
+                   "loadLabel()", msyystring_buffer, msyylineno);
+        return (-1);
+      }
         return (-1);
       break;
     default:
