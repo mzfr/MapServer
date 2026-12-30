@@ -993,6 +993,15 @@ int msLoadFontSet(fontSetObj *fontset, mapObj *map) {
   VSIFCloseL(stream); /* close the file */
   free(path);
 
+  if (i == 0 && !VSIFEofL(stream)) {
+    /* nothing could be read, e.g. a directory */
+    msSetError(MS_IOERR, "Error reading fontset %s.", "msLoadFontset()",
+               fontset->filename);
+    VSIFCloseL(stream);
+    free(path);
+    return (-1);
+  }
+
   return (0);
 }
 
