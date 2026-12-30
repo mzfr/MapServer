@@ -398,6 +398,10 @@ int msAddImageSymbol(symbolSetObj *symbolset, const char *filename) {
   if (!filename || strlen(filename) == 0)
     return (-1);
 
+  if (msBuildPath(szPath, symbolset->map ? symbolset->map->mappath : NULL,
+                  filename) == NULL)
+    return (-1);
+
   /* Allocate/init memory for new symbol if needed */
   if (msGrowSymbolSet(symbolset) == NULL)
     return -1;
