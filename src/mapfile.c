@@ -5489,8 +5489,12 @@ static int loadOutputFormat(mapObj *map) {
     case (FORMATOPTION):
       if (getString(&value) == MS_FAILURE)
         goto load_output_error;
-      if (numformatoptions < MAX_FORMATOPTIONS)
-        formatoptions[numformatoptions++] = value;
+      if (numformatoptions == MAX_FORMATOPTIONS) {
+        msSetError(MS_MISCERR, "Too many FORMATOPTION entries (max %d).",
+                   "loadOutputFormat()", MAX_FORMATOPTIONS);
+        goto load_output_error;
+      }
+      formatoptions[numformatoptions++] = value;
       value = NULL;
       break;
     case (IMAGEMODE):
