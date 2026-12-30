@@ -855,7 +855,9 @@ int loadJoin(joinObj *join) {
       msSetError(MS_EOFERR, NULL, "loadJoin()");
       return (-1);
     case (END):
-      if ((join->from == NULL) || (join->to == NULL) || (join->table == NULL)) {
+      if ((join->from == NULL) || (join->to == NULL) || (join->table == NULL) ||
+          (join->from[0] == '\0') || (join->to[0] == '\0') ||
+          (join->table[0] == '\0')) {
         msSetError(MS_EOFERR,
                    "Join must define table, name, from and to properties.",
                    "loadJoin()");
@@ -2144,9 +2146,6 @@ static int loadLabel(labelObj *label) {
     case (TYPE):
       if (getSymbol(2, MS_TRUETYPE, MS_BITMAP) == -1)
         return (-1); /* ignore TYPE */
-      break;
-    case (WRAP):
-      if (getCharacter(&(label->wrap)) == -1)
       /* other keywords share the token value of TRUETYPE */
       if (strcasecmp(msyystring_buffer, "truetype") != 0 &&
           strcasecmp(msyystring_buffer, "bitmap") != 0) {
@@ -2154,6 +2153,9 @@ static int loadLabel(labelObj *label) {
                    "loadLabel()", msyystring_buffer, msyylineno);
         return (-1);
       }
+      break;
+    case (WRAP):
+      if (getCharacter(&(label->wrap)) == -1)
         return (-1);
       break;
     default:
