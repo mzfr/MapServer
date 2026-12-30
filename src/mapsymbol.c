@@ -242,9 +242,15 @@ int loadSymbol(symbolObj *s, char *symbolpath) {
                    "loadSymbol()", msyystring_buffer, msyylineno);
         return (-1);
       }
+      if (msyystring_buffer[0] == '\0') {
+        msSetError(MS_SYMERR, "IMAGE requires a file name (line %d).",
+                   "loadSymbol()", msyylineno);
+        return (-1);
+      }
+      if (msBuildPath(szPath, symbolpath, msyystring_buffer) == NULL)
+        return (-1);
       msFree(s->full_pixmap_path);
-      s->full_pixmap_path =
-          msStrdup(msBuildPath(szPath, symbolpath, msyystring_buffer));
+      s->full_pixmap_path = msStrdup(szPath);
       /* Set imagepath */
       msFree(s->imagepath);
       s->imagepath = msStrdup(msyystring_buffer);
