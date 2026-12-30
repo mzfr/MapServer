@@ -767,16 +767,19 @@ char *msBuildPath(char *pszReturnPath, const char *abs_path, const char *path) {
   if (abs_path)
     abslen = strlen(abs_path);
 
-  if ((pathlen + abslen + 2) > MS_MAXPATHLEN) {
+  /* Check if path is absolute, then abs_path is not used */
+  const bool bAbsolute = (abs_path == NULL) || (abslen == 0) ||
+                         (path[0] == '\\') || (path[0] == '/') ||
+                         (pathlen > 1 && (path[1] == ':'));
+
+  if ((pathlen + (bAbsolute ? 0 : abslen) + 2) > MS_MAXPATHLEN) {
     msSetError(MS_IOERR, "Path is too long.  Check server logs.",
                "msBuildPath()");
     msDebug("msBuildPath(): (%s%s): path is too long.\n", abs_path, path);
     return NULL;
   }
 
-  /* Check if path is absolute */
-  if ((abs_path == NULL) || (abslen == 0) || (path[0] == '\\') ||
-      (path[0] == '/') || (pathlen > 1 && (path[1] == ':'))) {
+  if (bAbsolute) {
     strlcpy(pszReturnPath, path, MS_MAXPATHLEN);
     return (pszReturnPath);
   }
