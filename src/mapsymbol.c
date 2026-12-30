@@ -272,7 +272,8 @@ int loadSymbol(symbolObj *s, char *symbolpath) {
           if (getDouble(&(s->points[s->numpoints].y), MS_NUM_CHECK_NONE, -1,
                         -1) == -1)
             return (-1); /* grab the y */
-          if (s->points[s->numpoints].x != -99) {
+          if (s->points[s->numpoints].x != -99 &&
+              s->points[s->numpoints].y != -99) {
             s->sizex = MS_MAX(s->sizex, s->points[s->numpoints].x);
             s->sizey = MS_MAX(s->sizey, s->points[s->numpoints].y);
           }
